@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobreproductores - Panel de Control</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <h1>Registro de Sobreproductores</h1>
+
+    <form id="formulario">
+        <input type="text" id="nombre" placeholder="Nombre">
+        <input type="text" id="rut" placeholder="RUT">
+        <input type="text" id="razon" placeholder="Razón Social">
+        <input type="text" id="direccion" placeholder="Dirección">
+        <input type="email" id="correo" placeholder="Correo">
+        <input type="text" id="contacto" placeholder="Contacto">
+        <input type="text" id="telefono" placeholder="Teléfono">
+        <input type="number" id="litrosFrecuencia" placeholder="Lts/Frecuencia">
+        <input type="number" id="litrosMes" placeholder="Lts/Mes">
+
+        <select id="mes">
+            <option value="">Seleccionar Mes</option>
+            <option value="Enero">Enero</option>
+            <option value="Febrero">Febrero</option>
+            <option value="Marzo">Marzo</option>
+            <option value="Abril">Abril</option>
+            <option value="Mayo">Mayo</option>
+            <option value="Junio">Junio</option>
+            <option value="Julio">Julio</option>
+            <option value="Agosto">Agosto</option>
+            <option value="Septiembre">Septiembre</option>
+            <option value="Octubre">Octubre</option>
+            <option value="Noviembre">Noviembre</option>
+            <option value="Diciembre">Diciembre</option>
+        </select>
+
+        <input type="number" id="monto" placeholder="Monto">
+        <input type="text" id="folio" placeholder="N° Folio">
+        <input type="text" id="observaciones" placeholder="Observaciones">
+
+        <button type="button" onclick="agregar()">Agregar</button>
+    </form>
+
+    <input type="text" id="buscador" placeholder="🔍 Buscar por Nombre, RUT o Razón Social...">
+
+    <div class="table-container">
+        <table id="tabla">
+            <colgroup>
+                <col style="width: 130px;"> <col style="width: 90px;">  <col style="width: 110px;"> <col style="width: 130px;"> <col style="width: 120px;"> <col style="width: 90px;">  <col style="width: 90px;">  <col style="width: 65px;">  <col style="width: 65px;">  <col style="width: 75px;">  <col style="width: 75px;">  <col style="width: 80px;">  <col style="width: 120px;"> <col style="width: 90px;">  </colgroup>
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>RUT</th>
+                    <th>Razón Social</th>
+                    <th>Dirección</th>
+                    <th>Correo</th>
+                    <th>Contacto</th>
+                    <th>Teléfono</th>
+                    <th>Lts/Frec</th>
+                    <th>Lts/Mes</th>
+                    <th>Mes</th>
+                    <th>Monto</th>
+                    <th>Folio</th>
+                    <th>Obs.</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+                </tbody>
+        </table>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+
+    <script>
+        // Configuración de tu proyecto (Copiada de tu Firebase Console)
+        const firebaseConfig = {
+            apiKey: "AIzaSyCcQZhCkl7Gq0m3ssW_Ln_q3Vrn12e-05w",
+            authDomain: "sobreproductores.firebaseapp.com",
+            databaseURL: "https://sobreproductores-default-rtdb.firebaseio.com",
+            projectId: "sobreproductores",
+            storageBucket: "sobreproductores.firebasestorage.app",
+            messagingSenderId: "801003800904",
+            appId: "1:801003800904:web:af47f3aaf1ecb0d1d64b7d"
+        };
+
+        // Inicializar Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+    </script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

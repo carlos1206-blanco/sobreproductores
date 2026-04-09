@@ -1,0 +1,152 @@
+/* --- Estilos Generales --- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #1e1e2f;
+    color: white;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    text-align: center;
+    margin: 20px 0;
+    font-size: 24px;
+}
+
+/* --- MENÚ ESTÁTICO (Sticky) --- */
+#formulario {
+    position: sticky;
+    top: 0;
+    z-index: 1000; /* Para que pase por encima de la tabla al bajar */
+    background: #22222c;
+    padding: 20px;
+    border-radius: 0 0 15px 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    width: 95%;
+    max-width: 1200px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* --- Estilos de Inputs y Selects --- */
+input, select, button {
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #444;
+    background-color: #fdfdfd;
+    color: #333;
+    font-size: 13px;
+}
+
+input:focus, select:focus {
+    outline: 2px solid #00c896;
+    border-color: transparent;
+}
+
+/* Ancho específico para el buscador */
+#buscador {
+    width: 90%;
+    max-width: 400px;
+    margin: 20px 0;
+    background: #3e3e50;
+    color: white;
+    border-color: #00c896;
+}
+
+/* Botón Agregar */
+button {
+    background-color: #00c896;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    border: none;
+    min-width: 100px;
+}
+
+button:hover {
+    background-color: #00a67d;
+    transform: translateY(-1px);
+}
+
+/* --- TABLA OPTIMIZADA --- */
+.table-container {
+    width: 98%;
+    overflow-x: auto; /* Scroll lateral si no cabe */
+    margin-bottom: 50px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #2e2e40;
+    font-size: 11px; /* Fuente pequeña para maximizar espacio */
+    table-layout: fixed; /* Columnas de ancho fijo */
+}
+
+th, td {
+    padding: 5px 2px;
+    border: 1px solid #444;
+    text-align: center;
+    /* Control de exceso de texto */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+th {
+    background-color: #00c896;
+    color: white;
+    text-transform: uppercase;
+    font-size: 10px;
+}
+
+/* Filas cebra para mejor lectura */
+tbody tr:nth-child(even) {
+    background-color: #34344a;
+}
+
+tbody tr:hover {
+    background-color: #3d3d5c;
+}
+
+/* Inputs dentro de la tabla (Folio y Obs) */
+table input {
+    width: 90%;
+    font-size: 10px;
+    padding: 2px;
+    background: #1e1e2f;
+    color: #00c896;
+    border: 1px solid #444;
+    margin: 0;
+}
+
+/* --- BOTONES DE ACCIÓN EN TABLA --- */
+.btn-editar {
+    background-color: #f1c40f;
+    color: black;
+    padding: 3px 6px;
+    font-size: 10px;
+}
+
+.btn-eliminar {
+    background-color: #e74c3c;
+    color: white;
+    padding: 3px 6px;
+    font-size: 10px;
+}
+
+/* Tooltip natural: al pasar el mouse por una celda se ve el texto completo */
+td:hover {
+    overflow: visible;
+    white-space: normal;
+    word-break: break-all;
+    background: #3e3e50;
+    position: relative;
+    z-index: 10;
+}
